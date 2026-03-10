@@ -15,6 +15,10 @@ use App\Http\Controllers\Site\HomeController;
 */
 Route::get('/', [HomeController::class, 'index'])->name('site.home.index');
 
+Route::get('/dash', function () {
+    return view('admin.dash.index');
+})->name('dash');
+
 // routes/web.php
 Route::get('/inscricao', function () {
     return view('form._formRegistration.index');

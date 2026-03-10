@@ -10,7 +10,7 @@
   <meta content="" name="keywords">
 
   <!-- Favicons -->
-  <link href="{{ asset('admin/assets/img/favicon.png')}}" rel="icon">
+  <link href="{{ asset('admin/assets/img/ga.png')}}" rel="icon">
   <link href="{{ asset('admin/assets/img/apple-touch-icon.png')}}" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
@@ -37,8 +37,8 @@
 
     <div class="d-flex align-items-center justify-content-between">
       <a href="index.html" class="logo d-flex align-items-center">
-        <img src="assets/img/logo.png" alt="">
-        <span class="d-none d-lg-block">NiceAdmin</span>
+        <img src="{{ asset('admin/assets/img/ga.png') }}" alt="">
+        <span class="d-none d-lg-block">Geração Ativa</span>
       </a>
       <i class="bi bi-list toggle-sidebar-btn"></i>
     </div><!-- End Logo -->

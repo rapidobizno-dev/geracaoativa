@@ -38,8 +38,12 @@
                       <li><a href="{{ route('site.home.index') }}" class="active">Home</a></li>
                       <li><a href="{{ route('sobre') }}">Sobre</a></li>
                       <li><a href="{{ route('team') }}l">Team</a></li>
+                       <li><a href="">Projectos</a></li>
                       <li><a href="{{ route('evento') }}">Eventos</a></li>
-                      <li><a href="doctors.html">Projectos</a></li>
+                      <li><a href="">Voluntários</a></li>
+                      <li><a href="">Doações</a></li>
+
+
 
                       <li class="dropdown"><a href="#"><span>Multimédia</span> <i
                                   class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -49,6 +53,8 @@
 
                           </ul>
                       </li>
+
+                       <li><a href="">Testemunhos</a></li>
 
                       <li><a href="{{ route('contacte') }}">Contacte-nos</a></li>
                   </ul>

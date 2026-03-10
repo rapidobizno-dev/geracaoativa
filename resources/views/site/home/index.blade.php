@@ -197,7 +197,7 @@
                                 <li>Iniciativas Sociais</li>
                                 <li>Conscientização e Solidariedade</li>
                             </ul>
-                            <a href="#about" class="highlight-cta">Saiba Mais</a>
+
                         </div>
                     </div>
 
@@ -215,7 +215,7 @@
                                 <li>Formação de Líderes</li>
                                 <li>Transformação Comunitária</li>
                             </ul>
-                            <a href="#about" class="highlight-cta">Saiba Mais</a>
+
                         </div>
                     </div>
 
@@ -233,7 +233,7 @@
                                 <li>Inclusão e Solidariedade</li>
                                 <li>Responsabilidade Social</li>
                             </ul>
-                            <a href="#about" class="highlight-cta">Saiba Mais</a>
+
                         </div>
                     </div>
                 </div>
@@ -427,7 +427,7 @@
                                 <h2>Workshops HIV/SIDA</h2>
                                 <p>Oferecemos educação sobre HIV/SIDA, combate ao estigma e à discriminação, e fortalecemos
                                     a inclusão social.</p>
-                                <a href="#projects" class="main-cta">Saiba Mais</a>
+
                             </div>
                         </div>
                     </div>
@@ -444,7 +444,7 @@
                                     <h4>Workshops de Bem-Estar</h4>
                                     <p>Atividades que promovem saúde mental, redução de stress e hábitos saudáveis na
                                         comunidade.</p>
-                                    <a href="#projects" class="service-link">Saiba Mais</a>
+
                                 </div>
                             </div>
 
@@ -456,7 +456,7 @@
                                     <h4>Voluntariado e Impacto Comunitário</h4>
                                     <p>Projetos sociais e campanhas comunitárias que incentivam solidariedade e cidadania
                                         ativa.</p>
-                                    <a href="#projects" class="service-link">Saiba Mais</a>
+
                                 </div>
                             </div>
 
@@ -468,7 +468,7 @@
                                     <h4>Nutrição e Hábitos Saudáveis</h4>
                                     <p>Oficinas de alimentação balanceada e incentivo à prática de atividades físicas para
                                         qualidade de vida.</p>
-                                    <a href="#projects" class="service-link">Saiba Mais</a>
+
                                 </div>
                             </div>
 
@@ -638,7 +638,7 @@
 
                         <div class="col-lg-6">
                             <div class="image-container" data-aos="fade-left" data-aos-delay="300">
-                                <img src="assets/img/social/community-cta.jpg" alt="Participe na Geração Ativa"
+                                <img src="{{ asset('site/assets/img/img/people.jpeg')}}" alt="Participe na Geração Ativa"
                                     class="img-fluid rounded">
                             </div>
                         </div>

@@ -56,7 +56,7 @@
                                         <a href="#vision">Visão</a>
                                         <a href="#values">Valores</a>
                                         <a href="#projects">Projetos</a>
-                                        <a href="#history">História</a>
+
                                     </nav>
                                 </div>
                             </div>
@@ -73,22 +73,13 @@
                                 </div>
                             </div>
 
-                            <div class="col-6 col-lg-3">
-                                <div class="nav-column">
-                                    <h6>Recursos</h6>
-                                    <nav class="footer-nav">
-                                        <a href="#blog">Blog</a>
-                                        <a href="#downloads">Downloads</a>
-                                        <a href="#news">Notícias</a>
-                                    </nav>
-                                </div>
-                            </div>
+
 
                             <div class="col-6 col-lg-3">
                                 <div class="nav-column">
                                     <h6>Conectar</h6>
                                     <nav class="footer-nav">
-                                        <a href="#contact">Contacto</a>
+                                        <a href="{{ route('contacte') }}">Contacte-nos</a>
                                         <a href="#donate">Doações</a>
                                         <a href="#volunteer">Voluntariado</a>
                                         <a href="#newsletter">Newsletter</a>
