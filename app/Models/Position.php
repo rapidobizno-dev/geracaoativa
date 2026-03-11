@@ -3,18 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\TeamMember; // <- ESSA LINHA é necessária
+use App\Models\TeamMember; 
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Position extends Model
 {
+    use SoftDeletes;
 
-
-    protected $table = 'positions'; // opcional, Laravel deduz automaticamente
-
-    protected $fillable = [
-        'name',
-        'description',
-    ];
+protected $fillable = [
+    'name',
+    'description'
+];
 
     // Relacionamento: um cargo tem vários membros
     public function teamMembers()

@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Position; // <- ESSA LINHA é necessária
+use App\Models\Position; 
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TeamMember extends Model
 {
-
+    use SoftDeletes;
 
     protected $table = 'teamMembers';
 

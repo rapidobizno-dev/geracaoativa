@@ -2,7 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Site\HomeController;
-
+use App\Http\Controllers\Site\TeamMemberController;
+use App\Http\Controllers\Site\EventController;
+use App\Http\Controllers\Site\EventParticipantController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -15,14 +17,34 @@ use App\Http\Controllers\Site\HomeController;
 */
 Route::get('/', [HomeController::class, 'index'])->name('site.home.index');
 
+
+Route::prefix('eventos')->group(function () {
+    Route::get('/', [EventController::class, 'index'])->name('site.event.index');
+    Route::post('/inscricao', [EventParticipantController::class, 'store'])
+        ->name('site.participants.store');
+          Route::get('/detalhes/{slug}', [EventController::class, 'detail'])
+        ->name('site.event.detail'); 
+    Route::get('/inscricao/{event}', [EventParticipantController::class, 'create'])
+        ->name('site.participants.create');
+    Route::get('/inscricao/sucesso/{participant}', [EventParticipantController::class, 'success'])
+        ->name('site.participants.success');
+
+});
+   Route::get('/checkin/{participant}', [EventParticipantController::class, 'checkin'])
+        ->name('site.participants.checkin');
+
+
+/* rota team */
+Route::get('/equipa', [TeamMemberController::class, 'index'])->name('site.team.index');
+/* fim */
+
+
 Route::get('/dash', function () {
     return view('admin.dash.index');
 })->name('dash');
 
-// routes/web.php
-Route::get('/inscricao', function () {
-    return view('form._formRegistration.index');
-})->name('inscricao');
+
+
 
 Route::get('/sobre', function () {
     return view('site.abouts.index');

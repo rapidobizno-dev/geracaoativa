@@ -8,53 +8,37 @@ use Illuminate\Support\Facades\Route;
 class RouteServiceProvider extends ServiceProvider
 {
     /**
-     * This namespace is applied to your controller routes.
-     *
-     * In addition, it is set as the URL generator's root namespace.
+     * Namespace aplicado aos controllers.
      *
      * @var string
      */
     protected $namespace = 'App\Http\Controllers';
 
     /**
-     * The path to the "home" route for your application.
-     *
-     * @var string
+     * Caminho para a "home" do sistema.
      */
-    public const HOME = '/home';
+    public const HOME = '/dash';
 
     /**
-     * Define your route model bindings, pattern filters, etc.
-     *
-     * @return void
+     * Inicialização do provider.
      */
     public function boot()
     {
-        //
-
         parent::boot();
     }
 
     /**
-     * Define the routes for the application.
-     *
-     * @return void
+     * Define as rotas da aplicação.
      */
-    public function map()
-    {
-        $this->mapApiRoutes();
-
-        $this->mapWebRoutes();
-
-        //
-    }
+  public function map()
+{
+    $this->mapApiRoutes();
+    $this->mapWebRoutes();
+    $this->mapAdminRoutes(); // <- se dash estiver no admin.php, precisa disso
+}
 
     /**
-     * Define the "web" routes for the application.
-     *
-     * These routes all receive session state, CSRF protection, etc.
-     *
-     * @return void
+     * Rotas web (site público).
      */
     protected function mapWebRoutes()
     {
@@ -64,11 +48,18 @@ class RouteServiceProvider extends ServiceProvider
     }
 
     /**
-     * Define the "api" routes for the application.
-     *
-     * These routes are typically stateless.
-     *
-     * @return void
+     * Rotas do painel admin.
+     */
+    protected function mapAdminRoutes()
+    {
+        Route::prefix('admin') // todas começam com /admin
+            ->middleware(['web']) // adiciona 'auth' se quiser restringir
+            ->namespace($this->namespace . '\Admin')
+            ->group(base_path('routes/admin.php'));
+    }
+
+    /**
+     * Rotas API (stateless).
      */
     protected function mapApiRoutes()
     {

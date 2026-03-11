@@ -612,79 +612,52 @@
         <section id="call-to-action" class="call-to-action section light-background">
 
             <div class="container" data-aos="fade-up" data-aos-delay="100">
-
                 <div class="hero-content">
                     <div class="row align-items-center">
 
+                        <!-- Coluna do conteúdo -->
                         <div class="col-lg-6">
                             <div class="content-wrapper" data-aos="fade-up" data-aos-delay="200">
                                 <h1>Participe nas Iniciativas da Geração Ativa</h1>
-                                <p>Junte-se aos nossos workshops de saúde, bem-estar e inclusão social. Faça a diferença na
-                                    sua
-                                    comunidade e fortaleça hábitos saudáveis e solidários.</p>
+                                <p>
+                                    Junte-se aos nossos workshops de saúde, bem-estar e inclusão social.
+                                    Faça a diferença na sua comunidade e fortaleça hábitos saudáveis e solidários.
+                                </p>
 
-                                <div class="cta-wrapper">
-                                    <a href="{{ route('inscricao') }}" class="primary-cta">
-                                        <span>Inscreva-se Agora</span>
-                                        <i class="bi bi-arrow-right"></i>
-                                    </a>
-                                    <a href="#projects" class="secondary-cta">
-                                        <span>Conheça Nossas Iniciativas</span>
-                                        <i class="bi bi-arrow-right"></i>
-                                    </a>
-                                </div>
+                                @if (isset($events) && $events->count())
+                                    @foreach ($events as $event)
+                                        <div class="card mb-3 shadow-sm">
+                                            <div class="card-body">
+                                                <h5 class="card-title">{{ $event->name }}</h5>
+                                                <p class="card-text">{{ $event->description }}</p>
+                                                <p><strong>Data:</strong>
+                                                    {{ \Carbon\Carbon::parse($event->date)->format('d/m/Y H:i') }}</p>
+
+                                                <a href="{{ route('site.participants.create', ['event' => $event->id]) }}"
+                                                    class="btn btn-primary">
+                                                    Inscrever-se
+                                                </a>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                @else
+                                    <p class="text-muted">Não há eventos disponíveis no momento.</p>
+                                @endif
                             </div>
                         </div>
 
+                        <!-- Coluna da imagem -->
                         <div class="col-lg-6">
                             <div class="image-container" data-aos="fade-left" data-aos-delay="300">
-                                <img src="{{ asset('site/assets/img/img/people.jpeg')}}" alt="Participe na Geração Ativa"
-                                    class="img-fluid rounded">
+                                <img src="{{ asset('site/assets/img/img/people.jpeg') }}"
+                                    alt="Participe na Geração Ativa" class="img-fluid rounded shadow">
                             </div>
                         </div>
 
                     </div>
                 </div>
 
-                <!-- Destaques -->
-                <div class="features-section">
-                    <div class="row g-0">
 
-                        <div class="col-lg-4">
-                            <div class="feature-block" data-aos="fade-up" data-aos-delay="200">
-                                <div class="feature-icon">
-                                    <i class="bi bi-heart-fill"></i>
-                                </div>
-                                <h3>Workshops de Saúde</h3>
-                                <p>Educação e conscientização sobre HIV/SIDA, saúde mental e hábitos saudáveis para jovens e
-                                    comunidade.</p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4">
-                            <div class="feature-block" data-aos="fade-up" data-aos-delay="300">
-                                <div class="feature-icon">
-                                    <i class="bi bi-people-fill"></i>
-                                </div>
-                                <h3>Voluntariado e Impacto</h3>
-                                <p>Projetos sociais em comunidades vulneráveis, promovendo solidariedade, inclusão e
-                                    participação ativa.</p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4">
-                            <div class="feature-block" data-aos="fade-up" data-aos-delay="400">
-                                <div class="feature-icon">
-                                    <i class="bi bi-music-note-beamed"></i>
-                                </div>
-                                <h3>Cultura e Criatividade</h3>
-                                <p>Atividades culturais e artísticas que incentivam a expressão, criatividade e integração
-                                    social.</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
 
                 <!-- Contato / Call -->
                 <div class="contact-block mt-5">
