@@ -3,7 +3,7 @@
 @section('content')
     <div id="smooth-wrapper">
         <div id="smooth-content">
-            
+
             <!-- Cabeçalho da Página -->
             <section class="page-title" style="background-image: url({{ asset('site/assets/img/digital.jpg') }}); padding: 80px 0; background-size: cover;">
                 <div class="auto-container text-center">
@@ -21,13 +21,13 @@
                 <div class="container">
                     <!-- O segredo está no d-flex e align-items-stretch -->
                     <div class="row g-4 d-flex align-items-stretch">
-                        
+
                         <!-- Coluna da Imagem (col-lg-4) -->
                         <div class="col-lg-4 col-md-12 d-flex">
                             <div class="image-box shadow-sm w-100" style="border: 3px solid #1E7F3E; border-radius: 15px; overflow: hidden; background: #fff;">
-                                <img src="{{ asset('img/events/' . $event->image) }}" 
-                                     alt="{{ $event->name }}" 
-                                     class="img-fluid w-100 h-100" 
+                                <img src="{{ asset('storage/' . $event->image) }}"
+                                     alt="{{ $event->name }}"
+                                     class="img-fluid w-100 h-100"
                                      style="object-fit: cover; min-height: 400px;">
                             </div>
                         </div>
@@ -35,16 +35,16 @@
                         <!-- Coluna de Informações (col-lg-8) -->
                         <div class="col-lg-8 col-md-12 d-flex">
                             <div class="info-card p-4 shadow-sm w-100" style="background: #ffffff; border-radius: 20px; border-top: 8px solid #FFA500; display: flex; flex-direction: column;">
-                                
+
                                 <h2 class="mb-4" style="color: #1E7F3E; font-weight: 800; border-bottom: 2px solid #f1f1f1; padding-bottom: 15px; overflow-wrap: break-word;">
                                     {{ $event->name }}
                                 </h2>
-                                
+
                                 <!-- Meta Informações -->
                                 <div class="row mb-4">
                                     <div class="col-sm-6 mb-3">
                                         <div class="d-flex align-items-center">
-                                            <div class="icon-circle me-3 text-white d-flex align-items-center justify-content-center" 
+                                            <div class="icon-circle me-3 text-white d-flex align-items-center justify-content-center"
                                                  style="background: #FFA500; width: 45px; height: 45px; border-radius: 10px; flex-shrink: 0;">
                                                 <i class="bi bi-calendar-event fs-5"></i>
                                             </div>
@@ -59,7 +59,7 @@
 
                                     <div class="col-sm-6 mb-3">
                                         <div class="d-flex align-items-center">
-                                            <div class="icon-circle me-3 text-white d-flex align-items-center justify-content-center" 
+                                            <div class="icon-circle me-3 text-white d-flex align-items-center justify-content-center"
                                                  style="background: #1E7F3E; width: 45px; height: 45px; border-radius: 10px; flex-shrink: 0;">
                                                 <i class="bi bi-geo-alt fs-5"></i>
                                             </div>
@@ -83,8 +83,8 @@
 
                                 <!-- Botões fixos no fundo -->
                                 <div class="d-flex flex-wrap gap-3 pt-4 border-top mt-auto">
-                                    <a href="{{ route('site.participants.create', $event->id) }}" 
-                                       class="btn btn-lg text-white px-5" 
+                                    <a href="{{ route('site.participants.create', $event->id) }}"
+                                       class="btn btn-lg text-white px-5"
                                        style="background: #FFA500; border-radius: 8px; font-weight: bold;">
                                         Inscrição
                                     </a>

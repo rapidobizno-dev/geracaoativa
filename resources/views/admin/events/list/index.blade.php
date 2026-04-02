@@ -45,20 +45,20 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($events as $event)
+                                    @foreach ($events as $item)
                                         <tr>
-                                            <th scope="row">{{ $event->id }}</th>
-                                            <td>{{ $event->name }}</td>
-                                            <td>{{ $event->category ?? 'Não Informada' }}</td>
-                                            <td>{{ \Carbon\Carbon::parse($event->date)->format('d/m/Y H:i') }}</td>
-                                            <td>{{ $event->location }}</td>
+                                            <th scope="row">{{ $item->id }}</th>
+                                            <td>{{ $item->name }}</td>
+                                            <td>{{ $item->category ?? 'Não Informada' }}</td>
+                                            <td>{{ \Carbon\Carbon::parse($item->date)->format('d/m/Y H:i') }}</td>
+                                            <td>{{ $item->location }}</td>
 
                                             <!-- Imagem -->
                                             <td>
-                                                @if ($event->image)
-                                                    <img src="{{ asset('img/events/' . $event->image) }}" width="50"
+                                                @if ($item->image)
+                                                    <img src="{{ asset('storage/' . $item->image) }}" width="50"
                                                         height="50" style="object-fit: cover; border-radius: 5px;"
-                                                        alt="{{ $event->name }}">
+                                                        alt="{{ $item->name }}">
                                                 @else
                                                     <span class="text-muted">Sem imagem</span>
                                                 @endif
@@ -66,17 +66,17 @@
 
                                             <!-- Ações -->
                                             <td>
-                                                <a href="{{ route('admin.events.show', $event->id) }}"
+                                                <a href="{{ route('admin.events.show', $item->id) }}"
                                                     class="btn btn-sm btn-info" title="Detalhes">
                                                     <i class="bi bi-eye"></i>
                                                 </a>
 
-                                                <a href="{{ route('admin.events.edit', $event->id) }}"
+                                                <a href="{{ route('admin.events.edit', $item->id) }}"
                                                     class="btn btn-sm btn-warning" title="Editar">
                                                     <i class="bi bi-pencil"></i>
                                                 </a>
 
-                                                <form action="{{ route('admin.events.destroy', $event->id) }}"
+                                                <form action="{{ route('admin.events.destroy', $item->id) }}"
                                                     method="POST" style="display:inline-block">
                                                     @csrf
                                                     @method('DELETE')

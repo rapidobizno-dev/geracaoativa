@@ -20,15 +20,10 @@ Route::get('/', [HomeController::class, 'index'])->name('site.home.index');
 
 Route::prefix('eventos')->group(function () {
     Route::get('/', [EventController::class, 'index'])->name('site.event.index');
-    Route::post('/inscricao', [EventParticipantController::class, 'store'])
-        ->name('site.participants.store');
-          Route::get('/detalhes/{slug}', [EventController::class, 'detail'])
-        ->name('site.event.detail'); 
-    Route::get('/inscricao/{event}', [EventParticipantController::class, 'create'])
-        ->name('site.participants.create');
-    Route::get('/inscricao/sucesso/{participant}', [EventParticipantController::class, 'success'])
-        ->name('site.participants.success');
-
+    Route::get('/detalhes/{slug}', [EventController::class, 'detail'])->name('site.event.detail');
+    Route::get('/inscricao/{event}', [EventParticipantController::class, 'create'])->name('site.participants.create');
+    Route::post('/inscricao', [EventParticipantController::class, 'store'])->name('site.participants.store');
+    Route::get('/inscricao/sucesso/{participant}', [EventParticipantController::class, 'success'])->name('site.participants.success');
 });
    Route::get('/checkin/{participant}', [EventParticipantController::class, 'checkin'])
         ->name('site.participants.checkin');
@@ -54,13 +49,13 @@ Route::get('/contacte', function () {
     return view('site.contacts.index');
 })->name('contacte');
 
-Route::get('/team', function () {
+/* Route::get('/team', function () {
     return view('site.team.index');
-})->name('team');
+})->name('team'); */
 
-Route::get('/evento', function () {
+/* Route::get('/evento', function () {
     return view('site.event.index');
-})->name('evento');
+})->name('evento'); */
 
 Route::get('/imagens', function () {
     return view('site.galleries.images.index');

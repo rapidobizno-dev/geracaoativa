@@ -6,18 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 
 class EventController extends Controller
 {
 
 
-    public function index()
-    {
-        //
-        $response['events'] = Event::orderByDesc('id')->get();
-        return view('admin.events.list.index', $response);
-    }
+   public function index()
+{
+    $events = Event::all();
+    return view('admin.events.list.index', compact('events'));
+}
+
 
     /**
      * Show the form for creating a new resource.
@@ -57,13 +58,16 @@ class EventController extends Controller
     $data['image'] = null;
 
     // 4. Upload da imagem
-    if ($request->hasFile('image') && $request->file('image')->isValid()) {
-        $image = $request->file('image');
-        $extension = $image->extension();
-        $imageName = md5($image->getClientOriginalName() . strtotime('now')) . '.' . $extension;
-        $image->move(public_path('img/events'), $imageName);
-        $data['image'] = $imageName;
-    }
+   if ($request->hasFile('image')) {
+
+    $image = $request->file('image');
+
+    $imageName = md5($image->getClientOriginalName() . time()) . '.' . $image->extension();
+
+    $image->storeAs('events/img', $imageName, 'public');
+
+    $data['image'] = $imageName;
+}
 
     Event::create($data);
 
@@ -106,17 +110,21 @@ class EventController extends Controller
     // Atualizar o slug se o nome mudou
     $data['slug'] = Str::slug($data['name']);
 
-    if ($request->hasFile('image') && $request->file('image')->isValid()) {
-        if ($event->image && file_exists(public_path('img/events/' . $event->image))) {
-            unlink(public_path('img/events/' . $event->image));
-        }
+  if ($request->hasFile('image')) {
 
-        $image = $request->file('image');
-        $extension = $image->extension();
-        $imageName = md5($image->getClientOriginalName() . strtotime('now')) . '.' . $extension;
-        $image->move(public_path('img/events'), $imageName);
-        $data['image'] = $imageName;
+    // apagar imagem antiga
+    if ($event->image && Storage::disk('public')->exists('events/img/' . $event->image)) {
+        Storage::disk('public')->delete('events/img/' . $event->image);
     }
+
+    $image = $request->file('image');
+
+    $imageName = md5($image->getClientOriginalName() . time()) . '.' . $image->extension();
+
+    $image->storeAs('events/img', $imageName, 'public');
+
+    $data['image'] = $imageName;
+}
 
     $event->update($data);
 

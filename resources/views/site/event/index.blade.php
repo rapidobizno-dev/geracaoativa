@@ -21,18 +21,18 @@
                 <div class="auto-container">
                     <div class="mixitup-gallery">
                         <div class="filter-list row justify-content-center">
-                            
+
                             @forelse ($events as $item)
                                 <div class="product-block col-lg-3 col-md-6 col-sm-12 mb-4 d-flex">
-                                    <div class="inner-box text-center flex-fill p-3" 
+                                    <div class="inner-box text-center flex-fill p-3"
                                          style="border: 2px solid #1E7F3E; border-radius: 15px; background: #fff; transition: 0.3s;">
-                                        
+
                                         <!-- Imagem do Evento -->
                                         <div class="image mb-3">
                                             <a href="{{ route('site.event.detail', $item->slug) }}">
-                                                <img src="{{ asset('img/events/' . $item->image) }}"
-                                                    alt="{{ $item->name }}" 
-                                                    class="img-fluid rounded" 
+                                                <img src="{{ asset('storage/' . $item->image) }}"
+                                                    alt="{{ $item->name }}"
+                                                    class="img-fluid rounded"
                                                     style="height: 200px; width: 100%; object-fit: cover;">
                                             </a>
                                         </div>
@@ -45,20 +45,20 @@
                                                 </a>
                                             </h4>
                                             <p class="small mb-3" style="color: #FFA500;">
-                                                <i class="bi bi-calendar-event"></i> 
+                                                <i class="bi bi-calendar-event"></i>
                                                 {{ \Carbon\Carbon::parse($item->date)->format('d/m/Y H:i') }}
                                             </p>
                                         </div>
 
                                         <!-- Botões de Ação -->
                                         <div class="d-grid gap-2 mt-auto">
-                                            <a href="{{ route('site.event.detail', $item->slug) }}" 
-                                               class="btn btn-sm" 
+                                            <a href="{{ route('site.event.detail', $item->slug) }}"
+                                               class="btn btn-sm"
                                                style="border: 1px solid #1E7F3E; color: #1E7F3E; border-radius: 8px;">
                                                 <i class="bi bi-info-circle"></i> Detalhes
                                             </a>
-                                            <a href="{{ route('site.participants.create', $item->id) }}" 
-                                               class="btn btn-sm text-white" 
+                                            <a href="{{ route('site.participants.create', $item->id) }}"
+                                               class="btn btn-sm text-white"
                                                style="background-color: #FFA500; border-radius: 8px;">
                                                 <i class="bi bi-pencil-square"></i> Inscreva-se
                                             </a>

@@ -67,7 +67,7 @@ return redirect()->route('site.participants.success', ['participant' => $partici
             return "Participante não encontrado";
         }
 
-        
+
 
         $participant->update([
             'checked_in' => true,
