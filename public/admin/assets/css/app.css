@@ -1,0 +1,156 @@
+/* ============================================
+   TEMA PERSONALIZADO: LARANJA & VERDE
+   ============================================ */
+
+/* 1. Fundo da página com gradiente moderno */
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+    position: relative;
+}
+
+/* Alternativa com padrão sutil (opcional) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 10% 20%, rgba(255, 165, 0, 0.03) 0%, rgba(0, 128, 0, 0.03) 90%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 2. Cores principais (laranja e verde) */
+:root {
+    --primary-orange: #f39c12;
+    --primary-green: #2ecc71;
+    --primary-dark: #e67e22;
+    --secondary-green: #27ae60;
+}
+
+/* 3. Sidebar e menu com toque laranja */
+.sidebar-wrapper .menu .sidebar-item.active .sidebar-link {
+    background: linear-gradient(90deg, var(--primary-orange), var(--primary-green));
+    box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+}
+
+.sidebar-wrapper .menu .sidebar-link:hover {
+    background-color: rgba(243, 156, 18, 0.1);
+    color: var(--primary-orange);
+}
+
+/* 4. Cards estatísticos com gradiente laranja-verde */
+.card.card-statistic {
+    background: linear-gradient(135deg, var(--primary-orange), var(--primary-green));
+    box-shadow: 0 8px 20px rgba(243, 156, 18, 0.2);
+}
+
+.card.card-statistic .card-title,
+.card.card-statistic .card-right p {
+    color: #fff;
+}
+
+/* 5. Botões e links */
+.btn-primary {
+    background-color: var(--primary-orange);
+    border-color: var(--primary-orange);
+}
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+.btn-success {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+.btn-success:hover {
+    background-color: var(--secondary-green);
+}
+
+/* 6. Links e ícones */
+a, .text-primary {
+    color: var(--primary-orange) !important;
+}
+a:hover {
+    color: var(--primary-dark) !important;
+}
+
+/* 7. Badges e status */
+.badge.bg-success {
+    background-color: var(--primary-green) !important;
+}
+.badge.bg-warning {
+    background-color: var(--primary-orange) !important;
+}
+
+/* 8. Navbar e header */
+.navbar {
+    background: linear-gradient(90deg, #fff, #fef9e6);
+    border-bottom: 2px solid var(--primary-orange);
+}
+
+.navbar .dropdown-menu a:active {
+    background-color: rgba(243, 156, 18, 0.1);
+}
+
+/* 9. Gráficos – cores personalizadas */
+.apexcharts-series path {
+    stroke: var(--primary-orange);
+}
+.apexcharts-fill {
+    fill: rgba(243, 156, 18, 0.2);
+}
+
+/* 10. Tabelas e cards */
+.card {
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* 11. Breadcrumb ativo */
+.breadcrumb-item.active {
+    color: var(--primary-orange);
+    font-weight: 600;
+}
+
+/* 12. Paginação */
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-orange);
+    border-color: var(--primary-orange);
+    box-shadow: 0 2px 8px rgba(243, 156, 18, 0.4);
+}
+
+/* 13. Animações suaves */
+.nav-link, .sidebar-link, .btn, .card {
+    transition: all 0.3s ease;
+}
+
+/* 14. Cards de info (dashboard) – ícones circulares */
+.card-icon {
+    background: linear-gradient(45deg, var(--primary-orange), var(--primary-green));
+    color: white;
+    width: 48px;
+    height: 48px;
+}
+.card-icon i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+/* 15. Títulos e destaques */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+.card-title {
+    color: var(--primary-dark);
+    border-left: 4px solid var(--primary-orange);
+    padding-left: 12px;
+}

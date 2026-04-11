@@ -5,6 +5,8 @@ use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\TeamMemberController;
 use App\Http\Controllers\Site\EventController;
 use App\Http\Controllers\Site\EventParticipantController;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Admin\DashboardController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -34,9 +36,7 @@ Route::get('/equipa', [TeamMemberController::class, 'index'])->name('site.team.i
 /* fim */
 
 
-Route::get('/dash', function () {
-    return view('admin.dash.index');
-})->name('dash');
+
 
 
 
@@ -49,18 +49,14 @@ Route::get('/contacte', function () {
     return view('site.contacts.index');
 })->name('contacte');
 
-/* Route::get('/team', function () {
-    return view('site.team.index');
-})->name('team'); */
 
-/* Route::get('/evento', function () {
-    return view('site.event.index');
-})->name('evento'); */
 
-Route::get('/imagens', function () {
-    return view('site.galleries.images.index');
-})->name('imagens');
 
-Route::get('/videos', function () {
-    return view('site.galleries.videos.index');
-})->name('videos');
+
+
+Route::get('/dash', [DashboardController::class, 'index'])->name('dash');
+
+Auth::routes();
+Route::get('/login', function () {
+    return view('auth.login');
+})->name('login');

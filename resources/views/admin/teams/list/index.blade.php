@@ -3,15 +3,7 @@
 @section('content')
     <main id="main" class="main">
 
-        <div class="pagetitle">
-            <h1>Equipa</h1>
-            <nav>
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('dash') }}">Home</a></li>
-                    <li class="breadcrumb-item active">Membros da Equipa</li>
-                </ol>
-            </nav>
-        </div>
+        
 
         <section class="section">
             <div class="row">
@@ -48,16 +40,16 @@
                                     @foreach ($teamMembers as $member)
                                         <tr>
                                             <th scope="row">{{ $member->id }}</th>
-                                            
+
                                             <!-- Foto CORRIGIDA para o caminho img/teams/ -->
                                             <td>
                                                 @if ($member->photo && file_exists(public_path('img/teams/' . $member->photo)))
-                                                    <img src="{{ asset('img/teams/' . $member->photo) }}" 
-                                                         width="50" height="50" 
+                                                    <img src="{{ asset('img/teams/' . $member->photo) }}"
+                                                         width="50" height="50"
                                                          style="object-fit: cover; border-radius: 8px; border: 1px solid #ddd;"
                                                          alt="{{ $member->name }}">
                                                 @else
-                                                    <div class="bg-light d-flex align-items-center justify-content-center rounded" 
+                                                    <div class="bg-light d-flex align-items-center justify-content-center rounded"
                                                          style="width: 50px; height: 50px; border: 1px dashed #ccc;">
                                                         <i class="bi bi-person text-muted"></i>
                                                     </div>
@@ -88,7 +80,7 @@
                                                         method="POST" style="display:inline-block">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger"
                                                             title="Apagar"
                                                             onclick="return confirm('Deseja realmente apagar este membro?')">
                                                             <i class="bi bi-trash"></i>

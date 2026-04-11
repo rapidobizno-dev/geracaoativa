@@ -114,7 +114,7 @@
                             <a href="#!">Termos de Serviço</a>
                             <a href="#!">Política de Cookies</a>
                             <div class="credits">
-                                Desenvolvido por <a href="#" target="_blank">Gezilânia António</a> / GAsoft
+                                Desenvolvido por <a href="#" target="_blank">Bizno Rápido</a>
                             </div>
                         </div>
                     </div>
